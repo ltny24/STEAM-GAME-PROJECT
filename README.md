@@ -143,6 +143,45 @@ Chay lan luot cac notebook:
 * Cac thanh vien deu co kha nang giai thich chi tiet tung dong ma nguon trong buoi van dap Q&A.
 
 ---
+
+## 8. Gioi Han, Huong Phat Trien & Nhin Lai (Limitations, Future Work & Individual Reflection)
+
+### 8.1. Phan cua Le Thi Nhu Y (MSSV: 24127595 — Q5, Q6 & Tong ket EDA)
+
+#### Limitations (Gioi han ve du lieu, phuong phap va pham vi)
+- **Ve du lieu:**
+  - *Anh chup cat ngang (Cross-sectional snapshot 03/2025):* Khong theo doi cung mot tua game qua nhieu nam, nen so sanh theo cohort phat hanh phan anh khac biet giua cac the he game chu khong do truc tiep su suy giam nguoi choi theo thoi gian.
+  - *Do phan giai tho cua `estimated_owners`:* Luu duoi dang khoang luy thua (vi du `0 - 20000`, `20000 - 50000`), lam giam do chi tiet o nhom game quy mo nho.
+  - *Thien lech tu bao cao (HowLongToBeat):* Thoi luong cot truyen trong Q6 do cong dong game thu tam huyet tu dong gop, co the chenh lech so voi toc do choi cua nguoi dung dai chung.
+- **Ve phuong phap:**
+  - *Khong suy dien nhan qua:* Cac mo hinh OLS (sai so chuan HC3), tuong quan Spearman va kiem dinh Wald chi phan anh moi lien he co dieu kien trong du lieu quan sat.
+  - *Quy uoc the loai chinh:* Gan moi game vao the loai dau tien de giu don vi quan sat duy nhat da don gian hoa dac tinh cua cac game lai da the loai.
+  - *Bien gay nhieu chua quan sat:* Chua kiem soat duoc ngan sach marketing, danh tieng studio hay chat luong do hoa/am thanh do tap du lieu khong co cac truong nay.
+- **Ve pham vi:**
+  - Phan tich thuc hien o cap do tung tua game (game-level), khong mo ta hanh vi chi tiet cua tung nguoi choi ca nhan.
+
+#### Future Work (Huong phat trien neu co them thoi gian)
+- **Thu thap du lieu chuoi thoi gian:** Theo doi bien dong nguoi choi, luot danh gia va lich su giam gia theo tuan/mua de tach bach tac dong cua thoi gian thuc voi khac biet the he game.
+- **Khai thac ty le mo khoa thanh tuu (Steam Web API):** Bo sung du lieu ty le hoan thanh thanh tuu theo tung chuong cot truyen de do chinh xac diem roi (drop-off) cua nguoi choi thay cho ty so thoi luong tho.
+- **Phan tich noi dung binh luan (Text / Aspect-based Sentiment):** Ket hop NLP tren van ban review de boc tach cu the ly do nguoi choi khen hoac che ve nhip do, do dai va gia tri noi dung game.
+
+#### Individual Reflection (Nhin lai ca nhan)
+- **Kho khan da gap & Cach vuot qua:**
+  - *Du lieu thuc te nhieu nhieu va phan phoi lech:* Nhieu cot chua chuoi danh sach/tu dien sai dinh dang, phan phoi lech manh va hon 91% game co thoi luong choi bang 0. Ban dau gap kho khan vi neu loc bo don thuan se lam mat phan lon mau, nen da tim hieu ky co che thu thap cua Steam de viet parser an toan bang `ast.literal_eval`, phan tang mau co dieu kien va bien doi logarit nham giu dung ban chat du lieu.
+  - *Loi moi truong & xung dot Git khi lam viec nhom:* Nhom tung gap loi thieu thu vien trong notebook (`ModuleNotFoundError`) va xung dot file `.ipynb` khi gop nhanh. Sau do nhom thong nhat dung chung mot moi truong Conda (`min_ds-env`), tach nhanh ro rang cho tung phan va kiem tra ky truoc khi merge len `main`.
+- **Nhung gi da hoc duoc:**
+  - Nam vung quy trinh phan tich mot bai toan thuc te tu lam sach du lieu, kham pha (EDA) den kiem dinh thong ke (OLS voi sai so chuan vung HC3, kiem dinh Wald, Bootstrap 1.000 lan) va kiem tra do ben cua ket qua.
+  - Hinh thanh thoi quen doc so lieu gan voi boi canh: khi thay ket qua dang chu y (nhu nhom top 10% o the loai Action chiem toi 90% luong nguoi so huu o Q5, hay game cang dai diem tich cuc cang co xu huong giam o Q6), luon dat cau hoi ve co che dang sau, tranh ngo nhan tuong quan thanh nhan qua va chu trong trinh bay mach lac de nguoi doc de theo doi.
+- **Cach su dung cong cu LLM:**
+  - Su dung **Gemini** nhu mot cong cu ho tro tra cuu va go loi (duoc ghi nhan day du trong `LLM_USAGE.md`), tap trung vao 3 noi dung chinh:
+    1. Tra cuu cu phap truc quan hoa nang cao (`sns.heatmap` tam giac tren, `hexbin` xu ly chong diem) va cach dung `scipy.stats.bootstrap` tinh khoang tin cay 95%.
+    2. Tim nguyen nhan va khac phuc cac loi moi truong Conda/Jupyter cung nhu loi cu phap Python.
+    3. Phan bien lai cach dat cau hoi nghien cuu va bo cuc trinh bay (nhu phan biet *Engagement* voi *Retention* tren du lieu snapshot, hay sap xep lai muc luc theo gop y cua giang vien).
+  - Toan bo ma nguon chay tren du lieu that, ket qua kiem dinh va phan tu danh gia deu duoc truc tiep thuc hien va kiem chung.
+
+*(Cac thanh vien khac — Ho Thi Nhu Ngoc va Vo Nguyen Van Anh — bo sung phan tuong ung tai day sau khi hoan tat.)*
+
+---
 <p align="center">
   <sub>FIT@HCMUS · Khoa hoc Du lieu 4.0 · Hoc ky II (2025–2026)</sub>
 </p>
