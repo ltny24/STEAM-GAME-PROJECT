@@ -178,8 +178,58 @@ Chạy lần lượt các notebook:
     2. Tìm nguyên nhân và khắc phục các lỗi môi trường Conda/Jupyter cũng như lỗi cú pháp Python.
     3. Phản biện lại cách đặt câu hỏi nghiên cứu và bố cục trình bày (như phân biệt *Engagement* với *Retention* trên dữ liệu snapshot, hay sắp xếp lại mục lục theo góp ý của giảng viên).
   - Toàn bộ mã nguồn chạy trên dữ liệu thật, kết quả kiểm định và phần tự đánh giá đều được trực tiếp thực hiện và kiểm chứng.
+ 
+### 8.2. Phần của Hồ Thị Như Ngọc (MSSV: 24127089 — Q1, Q2, Numerical Columns và Missing Data)
 
-*(Các thành viên khác — Hồ Thị Như Ngọc và Võ Nguyễn Vân Anh — bổ sung phần tương ứng tại đây sau khi hoàn tất.)*
+#### Limitations
+
+- **Dữ liệu người sở hữu chỉ ở mức ước lượng khoảng:** Biến `estimated_owners` được ghi nhận theo từng khoảng rộng thay vì con số cụ thể. Ngoài ra, ở câu hỏi Q2, có `36.419/89.618` tựa game mang mã thiếu `-1` ở hai cột `num_reviews_total` và `pct_pos_total`, nên kết quả phân tích chỉ đại diện cho 53.199 game có dữ liệu hợp lệ.
+- **Thiên kiến sống sót:** Việc loại bỏ các game không đủ ngưỡng đánh giá vô tình khiến tập dữ liệu nghiêng về những tựa game đã vượt mức tương tác tối thiểu của cộng đồng. Vì vậy, kết quả rút ra không thể áp dụng chung cho nhóm game mới hoặc ít người biết đến.
+- **Tỷ lệ thiếu dữ liệu đánh giá gần đây quá lớn:** Hai cột `num_reviews_recent` và `pct_pos_recent` bị thiếu tới `92,54%` dữ liệu, buộc các phân tích liên quan phải báo cáo riêng trên cỡ mẫu hợp lệ thay vì suy rộng cho toàn bộ thị trường.
+- **Dữ liệu chỉ phản ánh tại một thời điểm:** Bộ dữ liệu là bản snapshot của Steam vào tháng 03/2025 nên không thể theo dõi sự biến động của lượng người mua, đánh giá hay độ phủ ngôn ngữ theo thời gian. Các so sánh theo tuổi đời thực chất là phép đối chiếu giữa các game phát hành ở những giai đoạn khác nhau.
+- **Vẫn còn sai lệch nhỏ khi gộp dữ liệu đa nguồn:** Hai nguồn CSV và HuggingFace Parquet khớp được `88.813/89.618` tựa game (đạt `99,1%`). Tuy nhiên, trong nhóm game khớp nhau vẫn có 429 trường hợp lệch số lượng nền tảng hỗ trợ, có thể do khác biệt về thời điểm thu thập hoặc cách ghi nhận giữa hai nguồn.
+- **Hạn chế trong cách định nghĩa biến:** Những game có danh sách ngôn ngữ trống được quy ước là 0 ngôn ngữ, nhưng thực tế chưa chắc các game này hoàn toàn không hỗ trợ ngôn ngữ nào. Ngoài ra, một tựa game thường thuộc nhiều thể loại cùng lúc nên các nhóm thể loại có sự chồng chéo nhất định.
+- **Giới hạn của phương pháp phân tích:** Biến `owner` không phải dữ liệu liên tục, ý nghĩa của khoảng `0–0` chưa thật sự rõ ràng, và tổng hai cột `positive` + `negative` không khớp với `num_reviews_total` ở phần lớn dòng dữ liệu. Do đó, các kết quả tương quan và hồi quy chỉ phản ánh mối liên hệ có điều kiện chứ không chứng minh quan hệ nhân quả.
+
+#### Future work
+
+- **Thu thập dữ liệu theo chuỗi thời gian:** Theo dõi biến động của lượng người sở hữu, lượt đánh giá, tỷ lệ tích cực, giá bán và lượng người chơi đồng thời theo từng tuần để đánh giá chính xác sự thay đổi theo thời gian thay vì chỉ phân tích trên một thời điểm cố định.
+- **Mở rộng dữ liệu đánh giá chi tiết:** Thu thập thêm lịch sử đánh giá để làm rõ cơ chế xuất hiện của mã thiếu `-1`, đồng thời khảo sát riêng nhóm game dưới ngưỡng đánh giá và so sánh hiệu quả trước/sau các bản cập nhật lớn.
+- **Phân tích sâu hơn về ngôn ngữ và thị trường:** Bổ sung dữ liệu về giá bán theo từng khu vực cũng như mức độ bản địa hóa như giao diện, phụ đề hay lồng tiếng đầy đủ để đo lường giá trị thực tế của từng ngôn ngữ thay vì chỉ đếm tổng số lượng.
+- **Bổ sung các biến tác động quan trọng:** Đưa thêm các yếu tố như ngân sách, uy tín nhà phát triển, tần suất giảm giá, lịch ra mắt DLC và chất lượng của game vào mô hình để kiểm soát nhiễu chặt chẽ hơn.
+- **Khai thác nội dung bình luận người chơi:** Ứng dụng các mô hình NLP/LLM để phân tích nội dung bình luận chi tiết, từ đó liên kết các yếu tố như lỗi kỹ thuật, cốt truyện, thời lượng hay lối chơi với mức độ hài lòng của người dùng.
+
+#### Individual reflection
+
+**Khó khăn và cách khắc phục**
+
+Khó khăn đầu tiên em gặp phải là xử lý các biến định lượng bị lệch phải rất mạnh, chứa nhiều giá trị 0 và điểm ngoại lai. Trong bước EDA dữ liệu số, cột `positive` có độ lệch lên đến `156,81`, `price` là `20,72`; hai biến thời gian chơi có `91,06%` giá trị bằng 0 và `peak_ccu` có `78,89%` giá trị bằng 0. Để không xóa nhầm dữ liệu có giá trị thực tế, em đã đối chiếu kết quả giữa IQR và Z-score, đồng thời kiểm tra trực tiếp các trường hợp cực trị (chẳng hạn hai tựa game có giá `999,98 USD`). Cách làm này giúp em phân biệt đâu là cảnh báo thống kê thuần túy, đâu là dữ liệu lỗi, qua đó giữ lại được ngữ cảnh kinh doanh của bộ dữ liệu.
+
+Khó khăn thứ hai nằm ở việc xử lý dữ liệu thiếu. Khi phát hiện mã `-1` được dùng để đánh dấu dữ liệu thiếu ở các cột đánh giá, em đã tách các giá trị đại diện này khỏi dữ liệu thực, chuyển chúng về `NaN` theo đúng phạm vi từng câu hỏi và lập ma trận để quan sát quy luật thiếu dữ liệu. Nhờ nhận ra đánh giá toàn thời gian thiếu `40,64%` còn đánh giá gần đây thiếu tới `92,54%`, em tránh được việc áp dụng quy tắc làm sạch cho toàn bộ notebook.
+
+Ở câu hỏi Q1, khó khăn nhất là xử lý dữ liệu dạng danh sách và gộp dữ liệu từ hai nguồn khác nhau. Em đã chuẩn hóa khóa `appid`/`appID`, dùng `left join` để bảo toàn toàn bộ tập dữ liệu gốc từ file CSV, tách và đếm các giá trị trong `supported_languages` cùng `os`, sau đó kiểm tra riêng 429 trường hợp bị lệch số lượng nền tảng. 
+
+Sang câu hỏi Q2, bài toán trở nên phức tạp hơn do biến `owner` ở dạng khoảng, số lượt đánh giá lệch mạnh, thể loại chồng chéo và có mã thiếu `-1`. Để giải quyết, em kết hợp biến đổi `log1p`, tính tương quan Spearman, ước lượng khoảng tin cậy bootstrap 95%, chạy hồi quy OLS với sai số chuẩn vững HC3, kiểm định tương tác Wald và kiểm tra độ ổn định của kết quả bằng cách loại bỏ 1% game có lượt đánh giá cao nhất.
+
+**Những gì em học được**
+
+Qua đồ án này, em nắm vững hơn quy trình khám phá dữ liệu số (EDA): từ việc đọc thống kê mô tả, phân vị, độ lệch phân phối cho đến phát hiện ngoại lai bằng IQR/Z-score và truy vết các giá trị cực trị. Em cũng hiểu rằng dữ liệu thiếu đôi khi mang một ý nghĩa nghiệp vụ riêng chứ không đơn thuần là lỗi thu thập hay mặc định bằng 0.
+
+Thông qua hai câu hỏi nghiên cứu Q1 và Q2, em rèn được kỹ năng tạo biến mới, tích hợp dữ liệu đa nguồn, kiểm soát biến gây nhiễu và lượng hóa mức độ bất định của mô hình. Quan trọng hơn, em nhận ra một kết quả có ý nghĩa thống kê chưa chắc đã mang lại tác động lớn trong thực tế, cũng như luôn phải cẩn trọng để không suy diễn quan hệ nhân quả từ các phân tích tương quan hay hồi quy quan sát.
+
+Bên cạnh chuyên môn, em còn học được cách phối hợp làm việc nhóm trên Git theo từng branch, giải quyết xung đột mã nguồn khi gộp notebook và trao đổi phản biện để thống nhất phương pháp xử lý cũng như cách trực quan hóa dữ liệu.
+
+**Cách em sử dụng công cụ LLM**
+
+Trong quá trình làm bài, em sử dụng Copilot để tham khảo cú pháp tính thống kê mô tả, phát hiện ngoại lai, kiểm tra dữ liệu thiếu, gộp bảng CSV–Parquet, tính khoảng tin cậy và xây dựng mô hình hồi quy có biến tương tác. Em cũng dùng Gemini để tra cứu cú pháp và tham khảo kỹ thuật kiểm tra độ bền mô hình (loại bỏ 1% game có lượt đánh giá cao nhất).
+
+Toàn bộ quá trình này đều được em ghi nhận minh bạch trong file `LLM_USAGE.md`. Em chỉ xem các công cụ này như trợ lý gợi ý hướng tiếp cận và gỡ lỗi cú pháp; sau đó em luôn tự viết lại mã nguồn, chạy thử trên notebook, tự kiểm tra đầu ra, đối chiếu từng con số và điều chỉnh lại nếu thấy kết quả chưa hợp lý, tuyệt đối không để LLM viết thay phần kết luận hay bài thu hoạch cá nhân.
+
+**Nếu được làm lại từ đầu**
+
+Nếu bắt đầu lại dự án, em sẽ thống nhất quy tắc phân tầng mẫu và xử lý dữ liệu thiếu ngay từ giai đoạn đầu thay vì xử lý rời rạc trên từng notebook. Đồng thời, em sẽ sớm chuẩn hóa quy trình gộp dữ liệu `CSV–Parquet`, viết sẵn các hàm kiểm tra khóa chính, xử lý giá trị đại diện và kiểm tra độ ổn định mô hình để tiết kiệm thời gian gỡ lỗi và đảm bảo tính nhất quán giữa các phần phân tích.
+
+*(Các thành viên khác — Võ Nguyễn Vân Anh — bổ sung phần tương ứng tại đây sau khi hoàn tất.)*
 
 ---
 <p align="center">
