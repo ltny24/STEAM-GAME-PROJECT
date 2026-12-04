@@ -165,20 +165,21 @@ Chạy lần lượt các notebook:
 - **Khai thác tỷ lệ mở khóa thành tựu (Steam Web API):** Bổ sung dữ liệu tỷ lệ hoàn thành thành tựu theo từng chương cốt truyện để đo chính xác điểm rơi (drop-off) của người chơi thay cho tỷ số thời lượng thô.
 - **Phân tích nội dung bình luận (Text / Aspect-based Sentiment):** Kết hợp NLP trên văn bản review để bóc tách cụ thể lý do người chơi khen hoặc chê về nhịp độ, độ dài và giá trị nội dung game.
 
-#### Individual Reflection (Nhìn lại cá nhân)
+#### Individual Reflection 
 - **Khó khăn đã gặp & Cách vượt qua:**
-  - *Dữ liệu thực tế nhiều nhiễu và phân phối lệch:* Nhiều cột chứa chuỗi danh sách/từ điển sai định dạng, phân phối lệch mạnh và hơn 91% game có thời lượng chơi bằng 0. Ban đầu gặp khó khăn vì nếu lọc bỏ đơn thuần sẽ làm mất phần lớn mẫu, nên đã tìm hiểu kỹ cơ chế thu thập của Steam để viết parser an toàn bằng `ast.literal_eval`, phân tầng mẫu có điều kiện và biến đổi logarit nhằm giữ đúng bản chất dữ liệu.
-  - *Lỗi môi trường & xung đột Git khi làm việc nhóm:* Nhóm từng gặp lỗi thiếu thư viện trong notebook (`ModuleNotFoundError`) và xung đột file `.ipynb` khi gộp nhánh. Sau đó nhóm thống nhất dùng chung một môi trường Conda (`min_ds-env`), tách nhánh rõ ràng cho từng phần và kiểm tra kỹ trước khi merge lên `main`.
+    Khi bắt tay vào làm, khó khăn đầu tiên mà em gặp phải là dữ liệu thực tế khá bẩn và lệch. Nhiều cột lưu dưới dạng chuỗi danh sách hoặc từ điển bị sai định dạng, phân phối dữ liệu lệch cực mạnh và có tới hơn 91% game có thời lượng chơi bằng 0. Lúc đầu em định lọc bỏ đi cho gọn, nhưng làm vậy thì mất gần hết mẫu dữ liệu. Vì thế, em phải tìm hiểu kỹ lại cơ chế thu thập của Steam để viết một hàm parse an toàn bằng ast.literal_eval, kết hợp phân tầng mẫu có điều kiện và biến đổi logarit nhằm xử lý nhiễu mà vẫn giữ đúng bản chất ban đầu.
+  
+    Bên cạnh vấn đề dữ liệu, lúc làm việc nhóm tụi em cũng liên tục gặp lỗi thiếu thư viện (ModuleNotFoundError) do mỗi người cài một môi trường khác nhau, chưa kể mỗi lần gộp nhánh là file .ipynb lại xung đột tùm lum. Để khắc phục, cả nhóm đã thống nhất dùng chung một môi trường Conda, tách nhánh rõ ràng cho từng phần việc và kiểm tra kỹ trước khi merge lên nhánh main.
 - **Những gì đã học được:**
-  - Nắm vững quy trình phân tích một bài toán thực tế từ làm sạch dữ liệu, khám phá (EDA) đến kiểm định thống kê (OLS với sai số chuẩn vững HC3, kiểm định Wald, Bootstrap 1.000 lần) và kiểm tra độ bền của kết quả.
-  - Hình thành thói quen đọc số liệu gắn với bối cảnh: khi thấy kết quả đáng chú ý (như nhóm top 10% ở thể loại Action chiếm tới 90% lượng người sở hữu ở Q5, hay game càng dài điểm tích cực càng có xu hướng giảm ở Q6), luôn đặt câu hỏi về cơ chế đằng sau, tránh ngộ nhận tương quan thành nhân quả và chú trọng trình bày mạch lạc để người đọc dễ theo dõi.
+    Qua đồ án này, điều lớn nhất em học được là nắm vững quy trình giải quyết một bài toán thực tế. Em hiểu rõ cách đi từ bước làm sạch dữ liệu thô, khám phá (EDA) cho đến chạy kiểm định thống kê (như hồi quy OLS với sai số chuẩn vững HC3, kiểm định Wald, Bootstrap 1.000 lần) và kiểm tra độ bền của kết quả.
+  
+    Quan trọng hơn, em hình thành được thói quen đọc số liệu gắn liền với bối cảnh. Mỗi khi thấy một kết quả đáng chú ý, chẳng hạn như ở Q5 nhóm top 10% thể loại Action chiếm tới 90% lượng người sở hữu, hay ở Q6 game càng dài thì điểm tích cực lại có xu hướng giảm, em luôn tự đặt câu hỏi về cơ chế thực tế đằng sau để tránh ngộ nhận tương quan thành nhân quả, đồng thời chú trọng trình bày mạch lạc để người đọc dễ theo dõi.
 - **Cách sử dụng công cụ LLM:**
-  - Sử dụng **Gemini** như một công cụ hỗ trợ tra cứu và gỡ lỗi (được ghi nhận đầy đủ trong `LLM_USAGE.md`), tập trung vào 3 nội dung chính:
-    1. Tra cứu cú pháp trực quan hóa nâng cao (`sns.heatmap` tam giác trên, `hexbin` xử lý chồng điểm) và cách dùng `scipy.stats.bootstrap` tính khoảng tin cậy 95%.
-    2. Tìm nguyên nhân và khắc phục các lỗi môi trường Conda/Jupyter cũng như lỗi cú pháp Python.
-    3. Phản biện lại cách đặt câu hỏi nghiên cứu và bố cục trình bày (như phân biệt *Engagement* với *Retention* trên dữ liệu snapshot, hay sắp xếp lại mục lục theo góp ý của giảng viên).
-  - Toàn bộ mã nguồn chạy trên dữ liệu thật, kết quả kiểm định và phần tự đánh giá đều được trực tiếp thực hiện và kiểm chứng.
- 
+    Trong quá trình làm, em dùng Gemini như một trợ lý hỗ trợ tra cứu nhanh và gỡ lỗi, tất cả đều được ghi nhận đầy đủ trong file LLM_USAGE.md. Cụ thể, em dùng công cụ này để tra cứu cú pháp trực quan hóa nâng cao (như vẽ sns.heatmap tam giác trên, dùng hexbin xử lý chồng điểm), cách dùng scipy.stats.bootstrap tính khoảng tin cậy 95%, cũng như tìm nguyên nhân khắc phục các lỗi môi trường Conda/Jupyter và lỗi cú pháp Python.
+  
+    Ngoài ra, em còn dùng AI để phản biện lại cách đặt câu hỏi nghiên cứu và bố cục trình bày, ví dụ như phân biệt rõ Engagement với Retention trên dữ liệu snapshot hay sắp xếp lại mục lục theo góp ý của giảng viên. Toàn bộ phần mã nguồn chạy trên dữ liệu thật, các kết quả kiểm định cũng như phần tự đánh giá đều do em trực tiếp thực hiện và kiểm chứng.
+- **Nếu được làm lại từ đầu**
+    Nếu bắt đầu lại dự án, em sẽ dành nhiều thời gian hơn để tìm hiểu sâu về đặc thù dữ liệu Steam và định nghĩa rõ các chỉ số ngay trước khi bắt tay vào code. Việc này giúp em tránh được bẫy nhầm lẫn giữa các khái niệm (như Engagement và Retention trên dữ liệu dạng snapshot) và đỡ phải sửa lại câu hỏi nghiên cứu giữa chừng. Ngoài ra, nếu có thêm thời gian, em cũng muốn thử thu thập thêm dữ liệu chuỗi thời gian (time-series) thay vì chỉ dùng một bản snapshot cố định, từ đó có góc nhìn sát thực tế hơn về vòng đời và xu hướng giữ chân người chơi của các tựa game.
 ### 8.2. Phần của Hồ Thị Như Ngọc (MSSV: 24127089 — Q1, Q2, Numerical Columns và Missing Data)
 
 #### Limitations
