@@ -4,8 +4,10 @@ src/data_loader.py
 Hàm tiện ích để load và validate dữ liệu Steam Games.
 """
 
-import pandas as pd
+from ast import literal_eval
 import os
+
+import pandas as pd
 
 # Đường dẫn mặc định tới file dữ liệu gốc
 DEFAULT_DATA_PATH = os.path.join(
@@ -51,3 +53,15 @@ def get_basic_info(df: pd.DataFrame) -> None:
     print("\n📋 Missing values (%):")
     missing = (df.isnull().sum() / len(df) * 100).round(2)
     print(missing[missing > 0].sort_values(ascending=False))
+
+
+def parse_string_list(value) -> tuple[str, ...]:
+    """Đọc danh sách chuỗi từ CSV và loại nhãn rỗng, giữ thứ tự và chữ hoa/thường."""
+    if isinstance(value, str):
+        try:
+            value = literal_eval(value)
+        except (SyntaxError, ValueError):
+            return ()
+    if not isinstance(value, (list, tuple)):
+        return ()
+    return tuple(item.strip() for item in value if isinstance(item, str) and item.strip())
