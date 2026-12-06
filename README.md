@@ -260,17 +260,16 @@ Nếu dùng môi trường Python riêng, cài bằng `python -m pip install -r 
 
 ### 7.2. Chuẩn bị dữ liệu
 
-Tạo `data/raw/` và `data/processed/` trong thư mục dự án nếu chưa có. Tải và đặt đúng tệp theo từng notebook.
+Tạo `data/raw/` và `data/processed/` trong thư mục dự án nếu chưa có. Tải các tệp dữ liệu cần dùng từ [thư mục Google Drive](https://drive.google.com/drive/folders/1Jqf1zQp29E7pwOmkz35m3NAgJzd2ZPA5?usp=sharing) và lưu đúng đường dẫn, tên tệp như bảng dưới đây.
 
 | Đường dẫn trong dự án | Cách chuẩn bị | Notebook sử dụng |
 | --- | --- | --- |
-| `data/raw/games_march2025_cleaned.csv` | Tải [Steam Games Dataset 2025 trên Kaggle](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset?resource=download), giải nén và lấy đúng tệp `games_march2025_cleaned.csv`. | 01, Q6 |
-| `data/processed/steam_games_mar2025.csv` | Tải [CSV đã xử lý của nhóm](https://raw.githubusercontent.com/ltny24/STEAM-GAME-PROJECT/7fc02b55c201e26be47dfd34ef6c374f80bf70d1/data/processed/steam_games_mar2025.csv) và lưu đúng tên tệp. | Q3, Q4, Q5 |
-| `data/raw/steam_games_mar2025.csv` | Sao chép chính CSV đã xử lý ở hàng trên sang `data/raw/` với cùng tên. Q1 và Q2 đọc bản sao này. | Q1, Q2 |
-| `data/raw/hf_steam_games_dataset_train.parquet` | Q1 tự tải Parquet từ Hugging Face nếu tệp chưa có và máy có Internet. Cũng có thể [tải Parquet](https://huggingface.co/datasets/FronkonGames/steam-games-dataset/resolve/e60ecd84c185dcf03fb7d01366b0ec6b08f682b7/data/train-00000-of-00001.parquet) và đặt đúng tên ở cột bên trái. | Q1 |
-| `data/raw/hltb_dataset.csv` | Cần đúng CSV HowLongToBeat mà nhóm đã dùng. Hiện repo chưa có tệp hay đường dẫn tải bản này. Có thể xem output đã lưu của Q6 trong notebook hoặc bản HTML. | Q6 |
+| `data/raw/games_march2025_cleaned.csv` | Tải tệp `games_march2025_cleaned.csv` từ thư mục Google Drive ở trên. | 01, Q6 |
+| `data/processed/steam_games_mar2025.csv` | Tải tệp `steam_games_mar2025.csv` từ thư mục Google Drive ở trên. | Q1, Q2, Q3, Q4, Q5 |
+| `data/raw/hf_steam_games_dataset_train.parquet` | Tải tệp `hf_steam_games_dataset_train.parquet` từ thư mục Google Drive ở trên. | Q1 |
+| `data/raw/hltb_dataset.csv` | Tải tệp `hltb_dataset.csv` từ thư mục Google Drive ở trên. | Q6 |
 
-Chuẩn bị tệp đã xử lý trước khi chạy các notebook cần tệp này. Notebook 01 đọc CSV từ Kaggle để khám phá dữ liệu.
+Chuẩn bị tệp đã xử lý trước khi chạy các notebook cần tệp này. Notebook 01 đọc `data/raw/games_march2025_cleaned.csv` để khám phá dữ liệu.
 
 ### 7.3. Chạy notebook
 
