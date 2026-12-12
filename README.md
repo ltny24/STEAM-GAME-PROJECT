@@ -211,7 +211,6 @@ Nếu bắt đầu lại dự án, em sẽ dành nhiều thời gian hơn để 
 ```text
 STEAM-GAME-PROJECT/
 ├── README.md
-├── CONTRIBUTIONS.md
 ├── LLM_USAGE.md
 ├── environment.yml
 ├── requirements.txt
